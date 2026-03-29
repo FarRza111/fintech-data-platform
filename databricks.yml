@@ -1,0 +1,58 @@
+bundle:
+  name: fintech-data-platform
+
+include:
+  - resources/**/*.yml
+
+variables:
+  catalog:
+    description: "Unity Catalog catalog name"
+    default: analytics
+  schema:
+    description: "Target schema name — changes per environment"
+    default: fintech_dev
+
+targets:
+
+  # ─── DEV ────────────────────────────────────────────────────────────────────
+  # Your personal sandbox. Resources are prefixed with [dev <username>].
+  # Safe to break, safe to rebuild.
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-e79549b5-03f5.cloud.databricks.com
+      profile: farrrza
+    variables:
+      catalog: analytics
+      schema: fintech_dev
+    run_as:
+      user_name: fariz.rzayev10@gmail.com
+
+  # ─── STAGING ────────────────────────────────────────────────────────────────
+  # Mirror of production. Used for final validation before releasing.
+  # In a real company: separate workspace + service principal.
+  staging:
+    mode: production
+    workspace:
+      host: https://dbc-e79549b5-03f5.cloud.databricks.com
+      profile: farrrza
+    variables:
+      catalog: analytics
+      schema: fintech_staging
+    run_as:
+      user_name: fariz.rzayev10@gmail.com
+
+  # ─── PROD ───────────────────────────────────────────────────────────────────
+  # Live environment. Never deploy here manually — only via CI/CD (Phase 6).
+  # In a real company: separate workspace + service principal only.
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-e79549b5-03f5.cloud.databricks.com
+      profile: farrrza
+    variables:
+      catalog: analytics
+      schema: fintech_prod
+    run_as:
+      user_name: fariz.rzayev10@gmail.com

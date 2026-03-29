@@ -1,0 +1,15 @@
+[project]
+name = "fintech-platform"
+version = "0.1.0"
+description = "Fintech Digital Banking & Fraud Detection Data Platform"
+requires-python = ">=3.10"
+
+dependencies = [
+    "databricks-labs-dqx>=0.3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+

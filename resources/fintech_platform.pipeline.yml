@@ -1,0 +1,56 @@
+resources:
+  pipelines:
+    fintech_platform:
+      name: "Fintech Data Platform [${bundle.target}]"
+      # Medallion pipeline: Bronze ingestion → Silver cleanse → Gold business domains
+
+      # ── Compute ─────────────────────────────────────────────────────────────
+      serverless: true
+      channel: PREVIEW
+
+      # ── Target catalog & schema ─────────────────────────────────────────────
+      catalog: ${var.catalog}
+      schema:  ${var.schema}
+
+      # ── Runtime configuration ────────────────────────────────────────────────
+      configuration:
+        pipelines.env:            "${bundle.target}"
+        pipelines.source_catalog: "raw"
+        pipelines.source_schema:  "banking"
+
+      # ── Libraries ────────────────────────────────────────────────────────────
+      # Paths are relative to THIS file (resources/), so ../src/... goes to bundle root
+      libraries:
+        - whl: ../dist/*.whl
+
+        # Bronze
+        - file:
+            path: ../src/fintech_platform/transformations/bronze/customers.py
+        - file:
+            path: ../src/fintech_platform/transformations/bronze/accounts.py
+        - file:
+            path: ../src/fintech_platform/transformations/bronze/transactions.py
+        - file:
+            path: ../src/fintech_platform/transformations/bronze/fraud_signals.py
+        - file:
+            path: ../src/fintech_platform/transformations/bronze/app_events.py
+
+        # Silver
+        - file:
+            path: ../src/fintech_platform/transformations/silver/customers.py
+        - file:
+            path: ../src/fintech_platform/transformations/silver/accounts.py
+        - file:
+            path: ../src/fintech_platform/transformations/silver/transactions.py
+        - file:
+            path: ../src/fintech_platform/transformations/silver/loan_applications.py
+
+        # Gold
+        - file:
+            path: ../src/fintech_platform/transformations/gold/customer_360.py
+        - file:
+            path: ../src/fintech_platform/transformations/gold/fraud_intelligence.py
+        - file:
+            path: ../src/fintech_platform/transformations/gold/financial_reporting.py
+        - file:
+            path: ../src/fintech_platform/transformations/gold/portfolio_summary.py

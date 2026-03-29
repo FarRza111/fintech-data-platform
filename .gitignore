@@ -205,3 +205,29 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+
+# Databricks
+.databricks/
+bundle.json
+
+# Python
+__pycache__/
+*.py[cod]
+.env
+.venv/
+dist/
+*.egg-info/
+
+
+# Local AI/IDE tooling — never commit these
+.ai-dev-kit/
+.claude/
+.cursor/
+.vscode/
+.mcp.json
+.databricks/
+bundle.json
+dist/
+*.egg-info/
+
