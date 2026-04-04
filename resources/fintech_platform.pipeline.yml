@@ -16,7 +16,7 @@ resources:
       configuration:
         pipelines.env:            "${bundle.target}"
         pipelines.source_catalog: "raw"
-        pipelines.source_schema:  "banking"
+        pipelines.source_schema:  "fintech"
 
       # ── Libraries ────────────────────────────────────────────────────────────
       # Paths are relative to THIS file (resources/), so ../src/... goes to bundle root
