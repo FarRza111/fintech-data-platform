@@ -12,6 +12,11 @@ resources:
       catalog: ${var.catalog}
       schema:  ${var.schema}
 
+      # ── Python path ──────────────────────────────────────────────────────────
+      # Adds src/fintech_platform to sys.path so we can import dq_rules, utils, etc.
+      # directly without package prefix: `from dq_rules import ...`
+      root_path: src/fintech_platform
+
       # ── Runtime configuration ────────────────────────────────────────────────
       configuration:
         pipelines.env:            "${bundle.target}"
@@ -19,11 +24,9 @@ resources:
         pipelines.source_schema:  "fintech"
 
       # ── Libraries ────────────────────────────────────────────────────────────
-      # Paths are relative to THIS file (resources/), so ../src/... goes to bundle root
       libraries:
-        - whl: ../dist/*.whl
 
-        # Bronze
+        # ── Bronze ──────────────────────────────────────────────────────────
         - file:
             path: ../src/fintech_platform/transformations/bronze/customers.py
         - file:
@@ -34,8 +37,10 @@ resources:
             path: ../src/fintech_platform/transformations/bronze/fraud_signals.py
         - file:
             path: ../src/fintech_platform/transformations/bronze/app_events.py
+        - file:
+            path: ../src/fintech_platform/transformations/bronze/loan_applications.py
 
-        # Silver
+        # ── Silver ──────────────────────────────────────────────────────────
         - file:
             path: ../src/fintech_platform/transformations/silver/customers.py
         - file:
@@ -45,7 +50,7 @@ resources:
         - file:
             path: ../src/fintech_platform/transformations/silver/loan_applications.py
 
-        # Gold
+        # ── Gold ────────────────────────────────────────────────────────────
         - file:
             path: ../src/fintech_platform/transformations/gold/customer_360.py
         - file:
